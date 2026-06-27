@@ -16,3 +16,6 @@ data/*.sqlite3
 output/*.xlsx
 logs/*.log
 *.log
+
+# personal config (copy config/config.example.yaml -> config/config.yaml)
+config/config.yaml

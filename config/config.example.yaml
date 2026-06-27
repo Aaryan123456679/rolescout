@@ -1,0 +1,187 @@
+# ============================================================================
+# RoleScout configuration template.
+# Copy this file to config/config.yaml (gitignored) and fill in your own
+# preferences. config.yaml is never committed — this file is the only
+# version tracked in git. Code reads config.yaml at runtime; no magic numbers
+# live in source.
+# ============================================================================
+
+shortlist_size: 40
+
+# ---- Candidate profile (drives interview-probability & growth scoring) ------
+candidate:
+  experience_years: 0            # TODO: your years of relevant experience
+  target_seniority: ["mid", "junior"]   # TODO: seniority bands you're targeting
+  open_to_senior: true            # senior roles allowed but lower interview prob
+
+# ---- Apify actors ----------------------------------------------------------
+# Default to well-known public actors. Override actor_id if you prefer others.
+sources:
+  # Indeed: pay-per-result (~$0.006/listing), free tier. Default ON.
+  - name: indeed
+    enabled: true
+    actor_id: "misceres/indeed-scraper"
+    results_per_query: 40
+  # LinkedIn: paid subscription actor. Default OFF to control cost.
+  # Flip enabled: true only if you accept the subscription.
+  - name: linkedin
+    enabled: false
+    actor_id: "REPLACE_WITH_YOUR_LINKEDIN_ACTOR_ID"
+    results_per_query: 50
+
+# ---- Search matrix ---------------------------------------------------------
+# Cost note (Indeed pay-per-result): cost/run ≈ titles × locations ×
+# results_per_query × $0.006. Widen titles/locations only if you accept the
+# higher per-run cost.
+search:
+  titles:
+    - "REPLACE_WITH_YOUR_TARGET_TITLE_1"
+    - "REPLACE_WITH_YOUR_TARGET_TITLE_2"
+  locations:
+    - "REPLACE_WITH_YOUR_TARGET_LOCATION_1"
+    - "REPLACE_WITH_YOUR_TARGET_LOCATION_2"
+  posted_within_days: 7      # daily run -> keep window tight, dedup handles overlap
+
+# ---- Compensation rules ----------------------------------------------------
+compensation:
+  currency: "INR_LPA"        # internal canonical unit = INR lakhs per annum
+  min_acceptable_lpa: 0.0    # TODO: your hard floor (except exception list)
+  preferred_lpa: 0.0         # TODO: >= this gets full comp sub-score boost
+  # INR per 1 unit of foreign currency. Update if stale.
+  fx_rates:
+    INR: 1.0
+    USD: 86.0
+    SGD: 64.0
+    GBP: 109.0
+    EUR: 93.0
+    JPY: 0.57
+  # Heuristic annual-comp bands (INR LPA) by company tier x seniority.
+  # Used ONLY when a posting has no parseable salary.
+  estimation_bands:
+    faang:        { junior: 35, mid: 55, senior: 90 }
+    global_ai:    { junior: 40, mid: 70, senior: 120 }
+    tier1_product: { junior: 24, mid: 38, senior: 60 }
+    funded_startup: { junior: 18, mid: 28, senior: 45 }
+    unknown:      { junior: 12, mid: 20, senior: 32 }
+    consultancy:  { junior: 7,  mid: 12, senior: 20 }
+
+# ---- Company classification ------------------------------------------------
+companies:
+  # Never excluded for missing/low comp; treated as top-tier.
+  faang:
+    - google
+    - alphabet
+    - microsoft
+    - amazon
+    - aws
+    - apple
+    - meta
+    - facebook
+    - nvidia
+    - databricks
+    - snowflake
+  # Global AI / infra leaders — same exception treatment.
+  global_ai:
+    - anthropic
+    - openai
+    - google deepmind
+    - deepmind
+    - mistral
+    - cohere
+    - perplexity
+    - hugging face
+    - scale ai
+    - together ai
+    - fireworks ai
+    - cerebras
+    - groq
+    - xai
+  # Strong product companies (high comp, good growth). TODO: customize.
+  tier1_product:
+    - REPLACE_WITH_YOUR_TIER1_COMPANIES
+  # Down-rank / likely-exclude mass-hiring consultancies. TODO: customize.
+  consultancy_blocklist:
+    - REPLACE_WITH_COMPANIES_TO_BLOCKLIST
+
+# ---- Role-type exclusion (hard filter) -------------------------------------
+exclusions:
+  title_blocklist:
+    - support
+    - "customer success"
+    - "customer experience"
+    - qa
+    - "quality assurance"
+    - sdet
+    - tester
+    - "low code"
+    - "low-code"
+    - "no-code"
+    - maintenance
+    - "production support"
+    - "application support"
+    - "technical support"
+    - helpdesk
+    - "service desk"
+    - intern
+    - internship
+    - sales
+    - "business development"
+    - recruiter
+
+# ---- Scoring weights (must sum to 1.0) -------------------------------------
+weights:
+  technical_match: 0.30
+  career_growth: 0.20
+  compensation_potential: 0.20
+  location_preference: 0.10
+  company_quality: 0.10
+  interview_probability: 0.05
+  competition: 0.05
+
+# ---- Location preference scores (0-1) --------------------------------------
+# Tie-break order is enforced separately in ranking.py. TODO: set your own
+# location priorities below.
+location_scores:
+  "REPLACE_WITH_YOUR_TOP_LOCATION": 1.00
+  "REPLACE_WITH_YOUR_SECOND_LOCATION": 0.90
+  "remote-worldwide": 0.85
+  _default: 0.20
+
+# ---- Technical match taxonomy ----------------------------------------------
+# Keyword -> weight. TODO: align to your own resume/skills.
+technical_keywords:
+  high:        # core strengths, weight 3
+    - REPLACE_WITH_YOUR_CORE_SKILLS
+  medium:      # adjacent, weight 2
+    - REPLACE_WITH_YOUR_ADJACENT_SKILLS
+  low:         # nice-to-have, weight 1
+    - REPLACE_WITH_YOUR_NICE_TO_HAVE_SKILLS
+
+# ---- Career growth signals -------------------------------------------------
+growth_keywords:
+  positive:
+    - senior
+    - staff
+    - lead
+    - "ownership"
+    - "0 to 1"
+    - "0-1"
+    - greenfield
+    - architect
+    - "design"
+    - platform
+    - "founding"
+    - scale
+    - mentorship
+  negative:
+    - maintenance
+    - legacy
+    - "bug fix"
+    - support
+
+# ---- Secondary alignment bonus (optional, small) ---------------------------
+mba_bonus:
+  enabled: false              # TODO: enable if you want a small bonus signal
+  max_bonus: 0.03              # added to final score, capped
+  keywords:
+    - REPLACE_WITH_YOUR_BONUS_KEYWORDS

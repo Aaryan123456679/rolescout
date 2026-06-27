@@ -1,0 +1,5 @@
+# RoleScout — run every day at 07:00 local time.
+# Install with:  crontab scripts/crontab.example   (edit the path first)
+# Logs go to logs/cron.log in addition to the app's rotating log.
+
+0 7 * * * /bin/bash /ABSOLUTE/PATH/TO/rolescout/scripts/run_daily.sh >> /ABSOLUTE/PATH/TO/rolescout/logs/cron.log 2>&1

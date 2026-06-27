@@ -6,10 +6,11 @@ filters, scores every role across seven weighted dimensions, ranks the top 40
 with location/compensation tie-breakers, and writes a styled, filterable Excel
 workbook — designed to run unattended every morning.
 
-Built for a backend/AI-leaning candidate with a ₹20 LPA floor (₹25 LPA+
-preferred), Bangalore/Hyderabad-first location priority, and a FAANG/global-AI
-exception list. All of that lives in `config/config.yaml` — no magic numbers in
-code.
+Fully configurable: compensation floor/preferred, location priority, target
+titles, technical/growth keyword taxonomies, and a FAANG/global-AI exception
+list. All of that lives in `config/config.yaml` (copy it from
+`config/config.example.yaml` and fill in your own preferences) — no magic
+numbers in code.
 
 ## Why it's not a script
 
@@ -49,7 +50,14 @@ score band the tie-break order is: location priority → FAANG/global-AI prestig
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # then paste your APIFY_TOKEN
+./setup.sh                    # interactive: writes .env and config/config.yaml
+```
+
+Or run the steps manually:
+
+```bash
+cp .env.example .env                            # then paste your APIFY_TOKEN
+cp config/config.example.yaml config/config.yaml  # then fill in your preferences
 ```
 
 ## Usage

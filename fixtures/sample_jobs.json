@@ -1,0 +1,110 @@
+[
+  {
+    "source": "linkedin", "external_id": "g1",
+    "title": "Software Engineer, Backend",
+    "company": "Google",
+    "location": "Bengaluru, Karnataka, India",
+    "url": "https://example.com/google-be",
+    "description": "Build distributed systems and high throughput backend services in Go and Python. System design, microservices, low latency. gRPC, Kafka, PostgreSQL.",
+    "salary_raw": ""
+  },
+  {
+    "source": "linkedin", "external_id": "an1",
+    "title": "Member of Technical Staff, Applied AI",
+    "company": "Anthropic",
+    "location": "Remote",
+    "url": "https://example.com/anthropic-ai",
+    "description": "Work on LLM inference, RAG, agentic systems and evaluation. Python, vector database, large language model serving.",
+    "salary_raw": ""
+  },
+  {
+    "source": "indeed", "external_id": "rz1",
+    "title": "Senior Backend Engineer",
+    "company": "Razorpay",
+    "location": "Bangalore, India",
+    "url": "https://example.com/razorpay-be",
+    "description": "Own greenfield payment infrastructure. Go, PostgreSQL, Redis, Kafka, distributed systems, concurrency, system design. Founding team for new platform.",
+    "salary_raw": "₹35,00,000 - ₹50,00,000 a year"
+  },
+  {
+    "source": "indeed", "external_id": "ms1",
+    "title": "AI Engineer - LLM Platform",
+    "company": "Meesho",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/meesho-ai",
+    "description": "Build RAG pipelines, embeddings, inference optimization, mlops. Python, Qdrant, FastAPI, agentic workflows.",
+    "salary_raw": "30 - 42 LPA"
+  },
+  {
+    "source": "linkedin", "external_id": "tcs1",
+    "title": "Backend Developer",
+    "company": "Tata Consultancy Services",
+    "location": "Pune, India",
+    "url": "https://example.com/tcs-be",
+    "description": "Maintenance of legacy Java backend. Bug fix and support.",
+    "salary_raw": "₹6,00,000 - ₹9,00,000 a year"
+  },
+  {
+    "source": "indeed", "external_id": "qa1",
+    "title": "QA Automation Engineer",
+    "company": "Some Startup",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/qa",
+    "description": "Write test cases, SDET, quality assurance.",
+    "salary_raw": "₹18,00,000 a year"
+  },
+  {
+    "source": "linkedin", "external_id": "nv1",
+    "title": "Senior Machine Learning Engineer",
+    "company": "NVIDIA",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/nvidia-ml",
+    "description": "Inference infrastructure, model serving, CUDA, distributed training, low latency systems. Python, C++.",
+    "salary_raw": ""
+  },
+  {
+    "source": "indeed", "external_id": "un1",
+    "title": "Backend Engineer",
+    "company": "Tiny Local Agency",
+    "location": "Chennai, India",
+    "url": "https://example.com/tiny-be",
+    "description": "REST API development with Node.js and MongoDB.",
+    "salary_raw": "₹12,00,000 a year"
+  },
+  {
+    "source": "linkedin", "external_id": "st1",
+    "title": "Founding Backend Engineer",
+    "company": "Stealth AI Startup",
+    "location": "Remote, India",
+    "url": "https://example.com/stealth-be",
+    "description": "0 to 1 distributed systems, Go, Kafka, event-driven architecture, ownership, scale. Work with founders on platform and product strategy, cross-functional.",
+    "salary_raw": "₹28,00,000 - ₹40,00,000"
+  },
+  {
+    "source": "indeed", "external_id": "ms2",
+    "title": "Platform Engineer",
+    "company": "Microsoft",
+    "location": "Noida, India",
+    "url": "https://example.com/msft-platform",
+    "description": "Distributed systems, Kubernetes, Azure, backend services, system design, caching, high throughput.",
+    "salary_raw": ""
+  },
+  {
+    "source": "linkedin", "external_id": "sw1",
+    "title": "Backend Engineer (Python)",
+    "company": "Swiggy",
+    "location": "Bangalore, India",
+    "url": "https://example.com/swiggy-be",
+    "description": "Backend microservices, Python, PostgreSQL, Redis, caching, REST API, high throughput food delivery systems.",
+    "salary_raw": "₹22,00,000 - ₹30,00,000 per year"
+  },
+  {
+    "source": "indeed", "external_id": "lo1",
+    "title": "Software Support Engineer",
+    "company": "Freshworks",
+    "location": "Chennai, India",
+    "url": "https://example.com/fw-support",
+    "description": "Application support and production support for customers.",
+    "salary_raw": "₹20,00,000 a year"
+  }
+]
