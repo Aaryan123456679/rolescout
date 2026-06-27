@@ -127,6 +127,54 @@ class Pipeline:
             log.info("  dropped %3d × %s", n, reason)
 
 
+def process_postings(
+    cfg: Config,
+    postings: list[JobPosting],
+    out_dir: Path,
+    store: HistoryStore | None = None,
+    exporter: Exporter = export_ranked,
+) -> RunStats:
+    """Score/rank/export an already-fetched list of postings.
+
+    Shared by the `demo` (fixture) and `ingest` (Apify-MCP) CLI paths so they run
+    through the identical filter→score→rank→export logic as the live pipeline.
+    """
+    estimator = CompensationEstimator(cfg)
+    engine = ScoringEngine(cfg, estimator)
+    job_filter = JobFilter(cfg)
+    ranker = Ranker(cfg)
+
+    stats = RunStats(fetched=len(postings))
+    unique = Pipeline._dedup(postings)
+    stats.deduped = len(unique)
+
+    scored: list[ScoredJob] = []
+    for job in unique:
+        ctx = engine.build_context(job)
+        verdict = job_filter.evaluate(job, ctx.tier, ctx.comp)
+        if not verdict.keep:
+            stats.dropped += 1
+            stats.drop_reasons[verdict.reason.split(" (")[0]] += 1
+            continue
+        scored.append(engine.score(job))
+    stats.scored = len(scored)
+
+    ranked = ranker.rank(scored, limit=cfg.shortlist_size)
+    stats.shortlisted = len(ranked)
+
+    new_fps: set[str] = set()
+    if store is not None:
+        fps = [sj.posting.fingerprint for sj in ranked]
+        seen = store.seen_before(fps)
+        new_fps = {fp for fp in fps if fp not in seen}
+        store.record_run(ranked)
+    stats.new = len(new_fps)
+
+    stats.output_path = exporter(ranked, out_dir, new_fps)
+    Pipeline._log_summary(stats)
+    return stats
+
+
 def build_pipeline(cfg: Config, settings: Settings) -> Pipeline:
     """Composition root for the production (Apify-backed) pipeline."""
     from apify_client import ApifyClient  # imported lazily so tests need no apify

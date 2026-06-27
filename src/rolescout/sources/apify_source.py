@@ -59,8 +59,9 @@ def _indeed_input(title: str, location: str, rows: int) -> dict[str, Any]:
         "position": title,
         "location": location,
         "country": "IN",
-        "maxItems": rows,
+        "maxItemsPerSearch": rows,      # actor's real cap field (pay-per-result)
         "parseCompanyDetails": False,
+        "saveOnlyUniqueItems": True,
     }
 
 
@@ -125,6 +126,22 @@ class ApifyJobSource(JobSource):
                         log.debug("[%s] normalize skipped: %s", self.name, exc)
                 log.info("[%s] %-32s @ %-18s -> %d items", self.name, title, location, len(items))
         return postings
+
+
+def normalize_items(source_name: str, items: list[dict[str, Any]]) -> list[JobPosting]:
+    """Normalize raw Apify dataset items (e.g. fetched via the Apify MCP) using
+    the same per-actor normalizer as the live source. Lets a scheduled task feed
+    MCP-fetched data through the identical scoring path."""
+    if source_name not in _ADAPTERS:
+        raise ValueError(f"No Apify adapter registered for source '{source_name}'")
+    _, normalize = _ADAPTERS[source_name]
+    out: list[JobPosting] = []
+    for it in items:
+        try:
+            out.append(normalize(it))
+        except Exception as exc:
+            log.debug("[%s] normalize skipped: %s", source_name, exc)
+    return out
 
 
 def build_sources(client: Any, cfgs: list[SourceCfg]) -> list[JobSource]:
