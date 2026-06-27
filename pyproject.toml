@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rolescout"
+version = "0.1.0"
+description = "Daily backend/AI-ML job discovery, scoring and ranking pipeline (Apify-sourced)."
+requires-python = ">=3.10"
+dependencies = [
+  "apify-client>=1.7",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "PyYAML>=6.0",
+  "openpyxl>=3.1",
+  "python-dotenv>=1.0",
+  "tenacity>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rolescout = "rolescout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

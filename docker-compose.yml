@@ -1,0 +1,12 @@
+services:
+  rolescout:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./config:/app/config
+    # One-shot run; schedule via host cron:
+    #   0 7 * * * docker compose -f /path/docker-compose.yml run --rm rolescout run
+    command: ["run"]

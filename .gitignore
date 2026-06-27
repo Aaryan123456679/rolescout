@@ -1,0 +1,18 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# runtime artifacts
+data/*.sqlite3
+output/*.xlsx
+logs/*.log
+*.log
